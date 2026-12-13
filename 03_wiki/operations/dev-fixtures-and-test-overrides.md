@@ -8,7 +8,7 @@ updated: 2026-12-14
 
 # สวิตช์สำหรับพัฒนาและทดสอบ
 
-ที่มา: [`../../index.md`](../../index.md) · ต้นทางเดิม: [`../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md`](../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md)
+ที่มา: [`../../index.md`](../../index.md) · เรื่อง production: [`cloudflare-deploy-and-secrets`](cloudflare-deploy-and-secrets.md) · ต้นทางเดิม: [`../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md`](../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md)
 
 โค้ด: [`env.ts`](../../../obs-quiz/src/env.ts) · [`index.ts`](../../../obs-quiz/src/index.ts) · [`e2e.mjs`](../../../obs-quiz/test/e2e.mjs)
 

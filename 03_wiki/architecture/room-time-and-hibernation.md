@@ -14,7 +14,7 @@ updated: 2026-12-14
 
 ## ตรรกะเกมเป็นฟังก์ชันล้วน
 
-- `game.ts` ไม่มี I/O ฟังก์ชันที่เกี่ยวกับเวลา (`buzz`, `startGame`, `accept`, `decline`, `skip`, `tick`, `command`, `view`) รับ `now` เป็นพารามิเตอร์ ส่วน `join`, `undo`, `toLobby`, `removeTeam` ไม่ใช้เวลา ทุกฟังก์ชันแก้ออบเจ็กต์ห้องตรง ๆ ผู้เรียก (`room.ts`) เป็นคนบันทึกลง storage
+- `game.ts` ไม่มี I/O ฟังก์ชันที่เกี่ยวกับเวลา (`buzz`, `startGame`, `accept`, `decline`, `skip`, `tick`, `command`, `view`) รับ `now` เป็นพารามิเตอร์ ส่วน `join`, `undo`, `finish`, `toLobby`, `removeTeam` ไม่ใช้เวลา ทุกฟังก์ชันแก้ออบเจ็กต์ห้องตรง ๆ ผู้เรียก (`room.ts`) เป็นคนบันทึกลง storage
 - ตรรกะนี้ย้ายมาจากเดโม่ (`lobby.html` + `game.html`) โดยไม่เปลี่ยนกฎ
 - เวลาทุกอย่างเก็บเป็น timestamp ไม่ใช้ `setTimeout` เพราะ Durable Object ที่หลับ (hibernate) ลืมตัวจับเวลาในหน่วยความจำ
 

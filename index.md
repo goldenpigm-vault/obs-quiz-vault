@@ -46,6 +46,7 @@ Wishlist items live in [`01_raw/backlog.md`](01_raw/backlog.md) — `/pending` l
 ### Wiki — Operations
 
 - [สวิตช์สำหรับพัฒนาและทดสอบ](03_wiki/operations/dev-fixtures-and-test-overrides.md) — Local-only switches for development and tests: DRIVE_FIXTURE sample images, the ROOM_IDLE_MS override, the dev PIN, and what the e2e clients must do to stay online.
+- [deploy ขึ้น Cloudflare และการตั้ง secret](03_wiki/operations/cloudflare-deploy-and-secrets.md) — How production deploys (a push to main builds the Worker), where ADMIN_PIN and SESSION_SECRET must be set so the app sees them, and what was confirmed on production.
 <!-- GEN:operations:end -->
 
 <!-- GEN:troubleshooting:start -->
