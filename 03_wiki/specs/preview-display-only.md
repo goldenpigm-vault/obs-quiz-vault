@@ -1,7 +1,7 @@
 ---
 type: spec
-tags: [preview-page, admin-page, player-page, websocket]
-summary: Preview pages are display-only with no controls; where sound is controlled, what each screen may show, and how the reload-image command reaches Preview.
+tags: [preview-page, admin-page, player-page, websocket, scoring]
+summary: Preview pages are display-only with no controls; where sound is controlled, what each screen may show, how reload-image reaches Preview, and how the category stays ???? (2 points if answered blind, 1 after) until Admin reveals it.
 verified: 2026-12-14
 updated: 2026-12-14
 ---
@@ -32,6 +32,20 @@ updated: 2026-12-14
 - `reloadImg`: เซิร์ฟเวอร์ส่งให้ซ็อกเก็ต Preview เท่านั้น (ผู้เล่นไม่ได้รับ) ทำได้เฉพาะตอนอยู่หน้าเกม ไม่เปลี่ยนสถานะเกม ดูรายละเอียดใน [`../architecture/drive-image-pipeline.md`](../architecture/drive-image-pipeline.md)
 - ถ้า Admin หลุดระหว่างเกม Preview ขึ้นป้าย "⏸ รอผู้จัดเกมกลับมา"
 - ปิดห้อง: ทุกหน้าได้รับ `closeRoom` และขึ้นว่าห้องถูกปิด (Preview ขึ้น "🚪 ห้องนี้ถูกปิดแล้ว")
+
+## หมวดของโจทย์บน Preview
+
+- ค่าเริ่มต้นของทุกข้อ Preview โชว์ป้ายหมวดเป็น `🏷️ ????` ผู้จัดเกมต้องกดปุ่ม "👁 โชว์หมวดบนจอ" ที่หน้า Admin (หรือกด `C`) ป้ายจึงเปลี่ยนเป็นหมวดจริง
+- เซิร์ฟเวอร์เป็นผู้ซ่อน: ตอนยังไม่เฉลย Preview ได้รับ `mode: ""` กับ `modeHidden: true` ไม่ได้รับชื่อหมวดจริงเลย (Admin ได้รับ `mode`, `modeShown`, `canRevealMode` เสมอ ส่วนมือถือไม่ได้รับหมวด)
+- คำสั่ง `revealMode` ทำได้เฉพาะตอนมีโจทย์ขึ้นจอ (`open` / `answering` / `expired`) และข้อนั้นมีหมวด และยังไม่ได้เฉลย ข้อที่ไม่มีหมวด (รูปที่อยู่นอกโฟลเดอร์ย่อย) ไม่มีป้ายเหมือนเดิม
+- `modeShown` รีเซ็ตเป็นซ่อนทุกครั้งที่ขึ้นข้อใหม่ (`showQuestion`), เริ่ม/เล่นใหม่, กลับห้องรอ และย้อนการตัดสินไปคนละข้อ ส่วนตอบถูกจะตั้งเป็นโชว์เอง เพราะป้ายเฉลยคำตอบขึ้นจอแล้ว ไม่มีเหตุผลซ่อนหมวดต่อ
+- คะแนน: ตอบถูกตอนหมวดยังซ่อนอยู่ได้ 2 คะแนน (`POINTS_BLIND`) หมวดโชว์แล้วได้ 1 คะแนน (`POINTS_NORMAL`) ข้อที่ไม่มีหมวดได้ 1 เสมอ เพราะไม่มีหมวดให้ซ่อน
+- สถานะ "โชว์แล้ว" ตัดสินตอนกด "ถูก" ถ้า Admin กดโชว์ระหว่างที่ทีมกำลังตอบอยู่ ก็ได้ 1 คะแนนทันที ตอบผิดแล้วทีมอื่นตอบถูกก่อนโชว์ยังได้ 2
+- ย้อนการตัดสิน: snapshot เก็บ `modeShown` ไว้ด้วย ย้อนตอบถูกแล้วสถานะหมวดกลับเป็นก่อนกด จึงตัดสินใหม่ได้แต้มเท่าเดิม (ถ้าไม่เก็บ ย้อนแล้วตัดสินใหม่จะเหลือ 1 เพราะ `accept` ตั้งเป็นโชว์ไปแล้ว) ย้อนการข้ามก็คืนสถานะของข้อนั้น
+- ป้ายผลตัดสินบน Preview ขึ้น `+N คะแนน` (`flash.pts`) มือถือผู้เล่นรู้แต้มที่ได้จาก `gain` ช่วงป้ายผลตัดสินเท่านั้น (ไม่ได้รับเฉลยหรือหมวด) Admin ได้ `points` = แต้มที่จะได้ถ้ากด "ถูก" ตอนนี้ และปุ่มขึ้น `ถูก +N`
+- เหตุผลที่ไม่ให้ Preview ซ่อนด้วยฝั่งหน้าจอเอง: จอ Preview เปิดใน OBS/เบราว์เซอร์ซึ่งเปิด DevTools ดู WebSocket ได้ ถ้าส่งหมวดจริงมาก่อนก็เท่ากับเฉลยหมวดให้คนดูที่รู้วิธี
+
+โค้ด: [`game.ts`](../../../obs-quiz/src/game.ts) (`revealMode`, `view`) · [`Game.tsx`](../../../obs-quiz/web/src/game/Game.tsx) · [`GamePanel.tsx`](../../../obs-quiz/web/src/admin/GamePanel.tsx)
 
 ## ฟอนต์
 
