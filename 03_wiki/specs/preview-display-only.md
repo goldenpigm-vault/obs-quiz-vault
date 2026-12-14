@@ -10,7 +10,7 @@ updated: 2026-12-14
 
 ที่มา: [`../../index.md`](../../index.md) · ต้นทางเดิม: [`../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md`](../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md)
 
-โค้ด: [`lobby.html`](../../../obs-quiz/public/lobby.html) · [`game.html`](../../../obs-quiz/public/game.html) · [`player.html`](../../../obs-quiz/public/player.html) · [`admin.html`](../../../obs-quiz/public/admin.html)
+โค้ด: [`lobby/`](../../../obs-quiz/web/src/lobby/) · [`game/`](../../../obs-quiz/web/src/game/) · [`player/`](../../../obs-quiz/web/src/player/) · [`admin/`](../../../obs-quiz/web/src/admin/)
 
 ## กฎ (ของผู้ใช้)
 

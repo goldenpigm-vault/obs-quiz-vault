@@ -221,7 +221,7 @@ The **single source of truth** — lowercase + hyphen; **expand here before intr
 | Axis | Tags |
 |---|---|
 | Component | `game-logic` · `room-do` · `worker-api` · `admin-auth` · `login-guard` · `drive-import` · `admin-page` · `preview-page` · `player-page` · `img-cache` · `fonts` |
-| Tech / Protocol | `cloudflare-workers` · `durable-objects` · `websocket` · `http-api` · `typescript` · `vanilla-js` |
+| Tech / Protocol | `cloudflare-workers` · `durable-objects` · `websocket` · `http-api` · `typescript` · `preact` · `vite` |
 | Domain concept | `buzz-race` · `answer-window` · `lock` · `scoring` · `leaderboard` · `presence` · `room-lifecycle` · `concurrency` · `caching` |
 
 Tag the note's **primary subjects**, not every word that appears. A tag used without being declared here is

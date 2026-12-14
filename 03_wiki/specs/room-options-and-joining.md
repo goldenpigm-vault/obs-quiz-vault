@@ -10,7 +10,7 @@ updated: 2026-12-14
 
 ที่มา: [`../../index.md`](../../index.md) · ต้นทางเดิม: [`../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md`](../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md)
 
-โค้ด: [`game.ts`](../../../obs-quiz/src/game.ts) · [`admin.html`](../../../obs-quiz/public/admin.html) · [`player.html`](../../../obs-quiz/public/player.html)
+โค้ด: [`game.ts`](../../../obs-quiz/src/game.ts) · [`admin/`](../../../obs-quiz/web/src/admin/) · [`player/`](../../../obs-quiz/web/src/player/)
 
 ## ตัวเลือกตอนสร้างห้อง
 

@@ -10,7 +10,7 @@ updated: 2026-12-14
 
 ที่มา: [`../../index.md`](../../index.md) · ต้นทางเดิม: [`../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md`](../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md)
 
-โค้ด: [`game.html`](../../../obs-quiz/public/game.html) (Preview) · [`admin.html`](../../../obs-quiz/public/admin.html) (ฝั่ง Admin)
+โค้ด: [`Leaderboard.tsx`](../../../obs-quiz/web/src/game/Leaderboard.tsx) (Preview) · [`rank.ts`](../../../obs-quiz/web/src/lib/rank.ts) · [`EndPanel.tsx`](../../../obs-quiz/web/src/admin/EndPanel.tsx) (ฝั่ง Admin)
 
 ## อันดับ
 

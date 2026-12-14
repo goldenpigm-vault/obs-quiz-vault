@@ -14,7 +14,7 @@ updated: 2026-12-14
 
 ## วิธีที่ production ขึ้น
 
-- Worker ชื่อ `obs-quiz` เชื่อมกับ repo GitHub ของแอปผ่านส่วน Builds ของ Cloudflare push ขึ้น `main` แล้ว Cloudflare build และ deploy เอง (เห็นใน Deployments ว่า build ล่าสุดมาจาก `main`) ไม่ต้องรัน `wrangler deploy` เอง
+- Worker ชื่อ `obs-quiz` เชื่อมกับ repo GitHub ของแอปผ่านส่วน Builds ของ Cloudflare push ขึ้น `main` แล้ว Cloudflare build และ deploy เอง (เห็นใน Deployments ว่า build ล่าสุดมาจาก `main`) ไม่ต้องรัน `wrangler deploy` เอง หน้าเว็บถูก build จาก `web/` ไป `dist/` โดย `"build"` ใน `wrangler.jsonc` (`npm run build` = `vite build`) ซึ่ง `wrangler deploy` เรียกก่อนเสมอ ส่วน Builds ของ Cloudflare ต้องติดตั้ง devDependencies (ค่าเริ่มต้นของ `npm ci`) เพื่อให้ Vite รัน
 - URL แรกคือ `obs-quiz.<ชื่อบัญชี>.workers.dev` ป้าย "workers.dev Disabled" ในแดชบอร์ดอาจค้างเก่า ยิง `/api/session` จริงแล้วตอบ 200
 - binding ที่ต้องมีคือ `ROOMS` (`GameRoom`), `GUARD` (`LoginGuard`), `ASSETS` migrations สองรุ่นเป็น `new_sqlite_classes` ทั้งคู่ ทดสอบ build ก่อนได้ด้วย `npx wrangler deploy --dry-run`
 

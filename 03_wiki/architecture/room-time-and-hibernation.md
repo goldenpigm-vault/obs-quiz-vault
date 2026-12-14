@@ -10,7 +10,7 @@ updated: 2026-12-14
 
 ที่มา: [`../../index.md`](../../index.md) · ต้นทางเดิม: [`../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md`](../../01_raw/legacy/obs-quiz-source-comments-2026-12-14.md)
 
-โค้ด: [`game.ts`](../../../obs-quiz/src/game.ts) · [`room.ts`](../../../obs-quiz/src/room.ts) · [`net.js`](../../../obs-quiz/public/net.js)
+โค้ด: [`game.ts`](../../../obs-quiz/src/game.ts) · [`room.ts`](../../../obs-quiz/src/room.ts) · [`net.ts`](../../../obs-quiz/web/src/lib/net.ts)
 
 ## ตรรกะเกมเป็นฟังก์ชันล้วน
 
