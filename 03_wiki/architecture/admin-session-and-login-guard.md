@@ -34,6 +34,7 @@ updated: 2026-12-14
 
 - `POST /api/rooms`, `/api/drive-check` และ WebSocket บทบาท admin ต้องมีคุกกี้ที่ผ่านการตรวจ และ `Origin` ต้องตรงกับโฮสต์ (WebSocket admin ต้องมี `Origin` ด้วย)
 - Worker ลบหัว `X-Obs-Admin` ที่ไคลเอนต์ส่งมา แล้วตั้งเองเมื่อผ่านการตรวจ ห้อง (Durable Object) เชื่อหัวนี้เท่านั้นและตอบ 403 ถ้าไม่มี
+- Preview ไม่ต้องล็อกอินแต่ต้องมีโทเคนของห้อง `?k=` ดู [`../specs/preview-display-only.md`](../specs/preview-display-only.md) ส่วนผู้เล่นต่อด้วยรหัสห้องอย่างเดียวตามเดิม
 - `GET /api/rooms/<รหัส>` ไม่ต้องล็อกอิน บอกแค่ว่าห้องยังอยู่หรือไม่
 
 ## ที่ยังไม่ได้ยืนยัน
