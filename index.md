@@ -24,8 +24,8 @@ Wishlist items live in [`01_raw/backlog.md`](01_raw/backlog.md) — `/pending` l
 ### Wiki — Specs
 
 - [Leader board: อันดับและการจัดวาง](03_wiki/specs/leaderboard-ranking-layout.md) — Dense ranking rules and how the Preview leader board lays out podium and rows so every team name stays fully readable from 1 to 50 teams.
-- [หน้า Preview เป็นตัวโชว์อย่างเดียว](03_wiki/specs/preview-display-only.md) — Preview pages are display-only with no controls; where sound is controlled, what each screen may show, and how the reload-image command reaches Preview.
-- [ตัวเลือกของห้องและการเข้าร่วม](03_wiki/specs/room-options-and-joining.md) — Room options chosen at creation (team or solo, naming, fixed team count, devices per team, late join), how players join, and the room and device caps.
+- [หน้า Preview เป็นตัวโชว์อย่างเดียว](03_wiki/specs/preview-display-only.md) — Preview pages are display-only with no controls; where sound is controlled, what each screen may show, how reload-image reaches Preview, and the hidden ???? category (2 points blind, 1 after reveal).
+- [ตัวเลือกของห้องและการเข้าร่วม](03_wiki/specs/room-options-and-joining.md) — Room options chosen at creation (team or solo, naming, fixed team count, devices per team, late join), how players join, who in a team may buzz, the cooldown reset per question, and the room and device caps.
 <!-- GEN:specs:end -->
 
 <!-- GEN:architecture:start -->

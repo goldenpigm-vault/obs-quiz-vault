@@ -2,6 +2,10 @@
 
 Newest first. One line per vault change: `YYYY-MM-DD — <what changed and why> → <path>`.
 
+2026-12-14 — บันทึกผลไล่ตรวจระบบที่ยังไม่แก้ (Preview ไม่ต้องยืนยันตัวตน, ไม่มี rate limit ต่อ socket, ฯลฯ) ไว้เป็น finding ยังไม่ได้ทำซ้ำทุกข้อ → 01_raw/findings/obs-quiz-audit-unfixed-2026-12-14.md
+2026-12-14 — บันทึกกติกาทีมเดียวกันกดได้คนเดียวต่อครั้ง (`teammate`, `activeDev`, `pressedByYou`), มือถือสั่นเมื่อได้คิว, ล้างล็อกทุกทีมเมื่อเปลี่ยนข้อ, เช็ก `max` ไม่สนตัวพิมพ์, `driveId` ส่งให้ Admin เท่านั้น → 03_wiki/specs/room-options-and-joining.md
+2026-12-14 — บันทึกกติกาย้อนการตัดสินหลังโชว์หมวด (`keepRevealed`), `migrate` ห้องเก่า และปุ่มลัด Admin ที่ไม่รับ Ctrl/Meta/Alt → 03_wiki/specs/preview-display-only.md
+2026-12-14 — บันทึกตัวกันเดา PIN แบบจองสิทธิ์ก่อนตรวจ (`reserve`) เหตุผลที่แก้ช่องขนาน/รีเซ็ตล็อก, `readBody` กัน body `null` และข้อจำกัดทดสอบบน production → 03_wiki/architecture/admin-session-and-login-guard.md
 2026-12-14 — เพิ่มกติกาคะแนนจากหมวด: ตอบถูกก่อนโชว์หมวด 2 คะแนน หลังโชว์ 1 คะแนน และ snapshot ย้อนการตัดสินเก็บ `modeShown` → 03_wiki/specs/preview-display-only.md
 2026-12-14 — เพิ่มกฎหมวดบน Preview เป็น ???? จนกว่า Admin กดโชว์ (`revealMode`) → 03_wiki/specs/preview-display-only.md
 2026-12-15 — หน้าเว็บย้ายจาก HTML/JS ล้วนใน `public/` เป็น Preact + Vite ใน `web/` อัปเดตลิงก์โค้ด วิธี build/deploy และ tag `preact`/`vite` (แทน `vanilla-js`) → CLAUDE.md, 03_wiki/

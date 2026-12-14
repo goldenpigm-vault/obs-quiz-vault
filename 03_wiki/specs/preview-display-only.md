@@ -1,7 +1,7 @@
 ---
 type: spec
 tags: [preview-page, admin-page, player-page, websocket, scoring]
-summary: Preview pages are display-only with no controls; where sound is controlled, what each screen may show, how reload-image reaches Preview, and how the category stays ???? (2 points if answered blind, 1 after) until Admin reveals it.
+summary: Preview pages are display-only with no controls; where sound is controlled, what each screen may show, how reload-image reaches Preview, and the hidden ???? category (2 points blind, 1 after reveal).
 verified: 2026-12-14
 updated: 2026-12-14
 ---
@@ -43,6 +43,9 @@ updated: 2026-12-14
 - สถานะ "โชว์แล้ว" ตัดสินตอนกด "ถูก" ถ้า Admin กดโชว์ระหว่างที่ทีมกำลังตอบอยู่ ก็ได้ 1 คะแนนทันที ตอบผิดแล้วทีมอื่นตอบถูกก่อนโชว์ยังได้ 2
 - ย้อนการตัดสิน: snapshot เก็บ `modeShown` ไว้ด้วย ย้อนตอบถูกแล้วสถานะหมวดกลับเป็นก่อนกด จึงตัดสินใหม่ได้แต้มเท่าเดิม (ถ้าไม่เก็บ ย้อนแล้วตัดสินใหม่จะเหลือ 1 เพราะ `accept` ตั้งเป็นโชว์ไปแล้ว) ย้อนการข้ามก็คืนสถานะของข้อนั้น
 - ป้ายผลตัดสินบน Preview ขึ้น `+N คะแนน` (`flash.pts`) มือถือผู้เล่นรู้แต้มที่ได้จาก `gain` ช่วงป้ายผลตัดสินเท่านั้น (ไม่ได้รับเฉลยหรือหมวด) Admin ได้ `points` = แต้มที่จะได้ถ้ากด "ถูก" ตอนนี้ และปุ่มขึ้น `ถูก +N`
+- ย้อนตอบผิดหรือข้ามในข้อเดียวกันหลัง Admin โชว์หมวดไปแล้ว: คงสถานะโชว์ไว้ (`keepRevealed` = ข้อเดิม และไม่ใช่การย้อนตอบถูก และตอนนี้โชว์อยู่) ถ้าไม่คง หมวดที่ขึ้นจอไปแล้วจะถูกซ่อนกลับและแต้มกลับเป็น 2 ทั้งที่คนดูเห็นหมวดแล้ว (พบตอนไล่ตรวจ 2026-12-14) ส่วนย้อนตอบถูกใช้ค่าใน snapshot ตามเดิม
+- ห้องที่เก็บไว้ก่อนมี `modeShown`: `migrate` ตั้งเป็น "โชว์แล้ว" ถ้าอยู่ในเกมและไม่ใช่ `countdown`/`idle` (ปลอดภัยกว่า เพราะไม่แจก 2 แต้มให้หมวดที่อาจเห็นแล้ว) เติม `last.modeShown` เป็นจริงและ `flash.pts` เป็น 1
+- ปุ่มลัดหน้า Admin: `Y` ถูก · `N` ผิด · `S` ข้าม · `U` ย้อน · `C` โชว์หมวด (ทั้งตัวอักษรและตำแหน่งปุ่ม จึงใช้ได้กับแป้นพิมพ์ไทย) ไม่ทำงานเมื่อกด Ctrl/Meta/Alt ค้าง (Ctrl+C คือคัดลอก เคยโชว์หมวดโดยไม่ตั้งใจ) หรือกำลังพิมพ์ในช่อง input/select/textarea ส่วน `Enter` เริ่มเกมเฉพาะตอนโฟกัสไม่ได้อยู่ที่ปุ่มหรือช่องใด (Enter บนปุ่มที่โฟกัสเคยเริ่มเกมโดยไม่ตั้งใจ)
 - เหตุผลที่ไม่ให้ Preview ซ่อนด้วยฝั่งหน้าจอเอง: จอ Preview เปิดใน OBS/เบราว์เซอร์ซึ่งเปิด DevTools ดู WebSocket ได้ ถ้าส่งหมวดจริงมาก่อนก็เท่ากับเฉลยหมวดให้คนดูที่รู้วิธี
 
 โค้ด: [`game.ts`](../../../obs-quiz/src/game.ts) (`revealMode`, `view`) · [`Game.tsx`](../../../obs-quiz/web/src/game/Game.tsx) · [`GamePanel.tsx`](../../../obs-quiz/web/src/admin/GamePanel.tsx)
